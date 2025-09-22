@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiseYourWay - Travel Deeper, Connect Stronger</title>
+  <!-- Google Fonts for a modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background-color: #f9fafc;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header styling */
+    header {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header img {
+      height: 70px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      font-size: 2.8em;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 1.2em;
+      font-style: italic;
+    }
+
+    /* Navigation styles */
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav a {
+      padding: 14px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 4px;
+    }
+
+    /* Section styles */
+    .section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section:nth-of-type(even) {
+      background-color: #f0f4f8;
+    }
+    .section h2 {
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 30px;
+      color: #007bff;
+    }
+    /* Welcome & About */
+    .intro, .about {
+      font-size: 1.1em;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* Services grid */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    }
+    .card h3 {
+      margin-bottom: 15px;
+      color: #007bff;
+    }
+    .card p {
+      font-size: 1em;
+      line-height: 1.5;
+    }
+
+    /* Destinations list */
+    #destinations ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 0;
+    }
+    #destinations li {
+      background-color: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    #destinations li:hover {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    /* Photos Gallery Section */
+    #photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    #photos img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    #photos img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Testimonials section */
+    #testimonials {
+      background-color: #f0f4f8;
+      padding: 50px 20px;
+      border-radius: 10px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    #testimonials h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #007bff;
+    }
+    .testimonial {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .testimonial p {
+      font-style: italic;
+    }
+    .testimonial h4 {
+      margin-top: 10px;
+      font-weight: 600;
+      text-align: right;
+    }
+    /* Attached photos in testimonials */
+    .testimonial-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+    .testimonial-photos img {
+      width: 80px;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .testimonial-photos img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Contact form styles */
+    #contact {
+      background-color: #fff;
+      padding: 50px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: auto;
+    }
+    #contact h2 {
+      margin-bottom: 30px;
+      text-align: center;
+      color: #007bff;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input, textarea {
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 50px;
+      font-size: 0.9em;
+    }
+
+    /* Responsive adjustments */
+    @media(max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+      .section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Replace 'logo.png' with your actual logo image path -->
+  <img src="logo.jpg" alt="RiseYourWay Logo" />
+  <h1>RiseYourWay</h1>
+  <p>Travel deeper, connect stronger</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About Us</a>
+  <a href="#services">Our Services</a>
+  <a href="#destinations">Destinations</a>
+  <a href="#photos">Gallery</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="section">
+  <h2>Welcome to RiseYourWay</h2>
+  <div class="intro">
+    <p>Your trusted partner in international education and travel services. We help students from Africa explore study opportunities in Russia, Europe, Canada, USA, UK, New Zealand, South Korea, China, and more. Additionally, we provide tourist visas, work permits, and travel solutions for all your needs.</p>
+  </div>
+</section>
+
+<section id="about" class="section" style="background-color:#e2e2e2;">
+  <h2>About Us</h2>
+  <div class="about">
+    <p>RiseYourWay is dedicated to connecting African students and travelers with the best opportunities worldwide. Our experienced team ensures smooth processes for education, tourism, and work-related travels. We believe in building bridges and creating experiences that last a lifetime.</p>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Student Recruitment</h3>
+      <p>Assist African students in applying and securing admission to universities in Russia, Europe, Canada, USA, UK, New Zealand, South Korea, and China.</p>
+    </div>
+    <div class="card">
+      <h3>Tourist Visa Services</h3>
+      <p>Obtain tourist visas for various countries to explore new destinations and cultures.</p>
+    </div>
+    <div class="card">
+      <h3>Work Visa & Permits</h3>
+      <p>Support skilled and unskilled workers in obtaining work permits for abroad employment opportunities.</p>
+    </div>
+    <div class="card">
+      <h3>Travel & Accommodation</h3>
+      <p>Providing travel arrangements, accommodation booking, and other travel-related services.</p>
+    </div>
+  </div>
+</section>
+
+<section id="destinations" class="section" style="background-color:#e2e2e2;">
+  <h2>Popular Destinations</h2>
+  <ul>
+    <li>Russia</li>
+    <li>Europe</li>
+    <li>Canada</li>
+    <li>USA</li>
+    <li>UK</li>
+    <li>New Zealand</li>
+    <li>South Korea</li>
+    <li>China</li>
+  </ul>
+</section>
+
+<!-- Photos Gallery Section -->
+<section id="photos" class="section">
+  <h2>Photo Sessions Gallery</h2>
+  <div id="photos">
+    <img src="photo1.jpg" alt="Photo Session 1" />
+    <img src="photo2.jpg" alt="Photo Session 2" />
+    <img src="photo3.jpg" alt="Photo Session 3" />
+    <img src="photo4.jpg" alt="Photo Session 4" />
+    <img src="photo5.jpg" alt="Photo Session 5" />
+    <img src="photo6.jpg" alt="Photo Session 6" />
+    <img src="photo7.jpg" alt="Photo Session 7" />
+    <img src="photo8.jpg" alt="Photo Session 8" />
+    <img src="photo9.jpg" alt="Photo Session 9" />
+    <img src="photo10.jpg" alt="Photo Session 10" />
+    <img src="photo11.jpg" alt="Photo Session 11" />
+    <img src="photo12.jpg" alt="Photo Session 12" />
+    <img src="photo13.jpg" alt="Photo Session 13" />
+    <img src="photo15.jpg" alt="Photo Session 14" />
+    
+  </div>
+</section>
+
+<!-- Testimonials Section with attached photos -->
+<section id="testimonials" class="section">
+  <h2>What Our Clients Say</h2>
+  <!-- First testimonial with attached photos -->
+     <img src="photo10.jpg" alt="Testimonial Photo 10" />
+  <div class="testimonial">
+    <p>"Thanks to RiseYourWay, I got my student visa seamlessly and started my journey in Russia. Highly recommended!"</p>
+    <h4>- Amina D.</h4>
+    <div class="testimonial-photos">
+    
+      <img src="photo13.jpg" alt="Testimonial Photo 13" />
+     
+      <img src="photo15.jpg" alt="Testimonial Photo 15" />
+    </div>
+  </div>
+  <!-- Additional testimonials can have attached images if needed -->
+  <div class="testimonial">
+    <p>"Their team was professional and supportive. I appreciate their help with my travel arrangements."</p>
+    <h4>- Samuel K.</h4>
+    <!-- You can add images here as well if desired -->
+     <img src="photo11.jpg" alt="Testimonial Photo 11" />
+  </div>
+  <div class="testimonial">
+    <p>"Excellent service for studying abroad and traveling. Made everything so easy for me."</p>
+    <h4>- Grace M.</h4>
+    <!-- Or attach images here too -->
+      <img src="photo12.jpg" alt="Testimonial Photo 12" />
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section id="contact" class="section">
+  <h2>Contact Us</h2>
+  <!-- Replace 'YOUR_EMAIL_HANDLER_URL' with your form handling service URL -->
+  <form action="YOUR_EMAIL_HANDLER_URL" method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2024 RiseYourWay. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
